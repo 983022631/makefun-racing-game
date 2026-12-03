@@ -17,7 +17,9 @@ export function createCar({ name, color, accent, spoiler, isPlayer = false, skil
     x: 0, y: 0, angle: 0, vx: 0, vy: 0,
     sample: 0, progress: 0, lap: 1, finished: false, finishTime: 0,
     speed: 0, offTrack: false, drifting: false, steerVisual: 0,
-    lapStart: 0, bestLap: 0, lastLap: 0, wobbleSeed: Math.random() * 100,
+    lapStart: 0, bestLap: 0, lastLap: 0,
+    // Deterministic per-driver wobble, so staged screenshots repeat exactly.
+    wobbleSeed: [...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) * 1.37,
   };
 }
 

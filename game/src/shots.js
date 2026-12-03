@@ -47,8 +47,9 @@ export function stageShot(name, race) {
     placeAt(state.cars[1], 452, -12, 225, SAMPLE_COUNT + 452);
     placeAt(state.cars[2], 438, 10, 218, SAMPLE_COUNT + 438);
     placeAt(state.cars[3], 420, -4, 205, SAMPLE_COUNT + 420);
-    state.time = 52.4;
-    state.cars.forEach((car) => { car.lapStart = 24.1; car.bestLap = 28.3; });
+    state.time = 23.3;
+    const driftBest = [12.1, 12.5, 12.9, 13.4];
+    state.cars.forEach((car, i) => { car.lapStart = 11.2; car.bestLap = driftBest[i]; });
     runSteps(race, 0.9);
     return SCREEN_PLAY;
   }
@@ -58,9 +59,9 @@ export function stageShot(name, race) {
     placeAt(state.cars[1], 690, -10, 230, 3 * SAMPLE_COUNT - 30);
     placeAt(state.cars[2], 672, 12, 222, 3 * SAMPLE_COUNT - 48);
     placeAt(state.cars[3], 650, -6, 210, 3 * SAMPLE_COUNT - 70);
-    state.time = 87.2;
-    const bestLaps = [28.3, 28.9, 29.4, 30.1];
-    state.cars.forEach((car, i) => { car.lapStart = 59.0; car.bestLap = bestLaps[i]; });
+    state.time = 36.4;
+    const bestLaps = [12.1, 12.5, 12.9, 13.4];
+    state.cars.forEach((car, i) => { car.lapStart = 24.3; car.bestLap = bestLaps[i]; });
     runSteps(race, 1.4);
     if (state.phase !== PHASE_FINISHED) {
       // Guarantee the results panel: drive the player over the line.
@@ -75,8 +76,9 @@ export function stageShot(name, race) {
   placeAt(state.cars[1], 622, -13, 292, SAMPLE_COUNT + 622);
   placeAt(state.cars[2], 656, 13, 298, SAMPLE_COUNT + 656);
   placeAt(state.cars[3], 604, -5, 280, SAMPLE_COUNT + 604);
-  state.time = 41.8;
-  state.cars.forEach((car) => { car.lapStart = 13.5; car.bestLap = 28.3; });
+  state.time = 17.8;
+  const coverBest = [12.1, 12.5, 12.9, 13.4];
+  state.cars.forEach((car, i) => { car.lapStart = 5.7; car.bestLap = coverBest[i]; });
   runSteps(race, 1.1);
   return SCREEN_PLAY;
 }
